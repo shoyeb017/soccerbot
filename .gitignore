@@ -1,0 +1,12 @@
+# Generated Arduino build products
+**/build/
+**/.pio/
+*.hex
+*.elf
+*.o
+*.a
+
+# Local OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,50 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="610" viewBox="0 0 1200 610" role="img" aria-labelledby="title desc">
+  <title id="title">Soccerbot logical system architecture</title>
+  <desc id="desc">A mobile app connects through Bluetooth to an Arduino-style controller. Four control pins feed two BTS drivers and four motors. The owner reports a 12 volt LiPo battery, wooden lower base, PCB upper deck and a passive U-shaped front horn. Motor pairing is inferred, not a verified wiring diagram.</desc>
+  <rect width="1200" height="610" fill="white" rx="12" />
+  <g font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">
+    <text x="600" y="38" font-size="27" font-weight="bold" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">Soccerbot</text>
+    <text x="600" y="66" font-size="16" fill="#475569" font-family="Arial, sans-serif" text-anchor="middle">Reconstructed from the code, photos and owner's build description</text>
+    <rect x="30" y="205" width="170" height="100" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" font-family="Arial, sans-serif" text-anchor="middle" />
+    <text x="115" y="245" font-size="20" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">Mobile app</text>
+    <text x="115" y="275" font-size="15" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">Single-byte commands</text>
+    <rect x="245" y="205" width="210" height="100" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2" font-family="Arial, sans-serif" text-anchor="middle" />
+    <text x="350" y="242" font-size="20" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">Bluetooth module</text>
+    <text x="350" y="273" font-size="15" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">HC-06-type; unconfirmed</text>
+    <rect x="500" y="180" width="240" height="150" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2" font-family="Arial, sans-serif" text-anchor="middle" />
+    <text x="620" y="218" font-size="20" font-weight="bold" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">Arduino-style controller</text>
+    <text x="620" y="251" font-size="16" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">Serial at 9600 baud</text>
+    <text x="620" y="282" font-size="16" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">Command / PWM logic</text>
+    <text x="620" y="310" font-size="14" fill="#475569" font-family="Arial, sans-serif" text-anchor="middle">Original speed-state bug retained</text>
+    <rect x="800" y="110" width="165" height="100" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" font-family="Arial, sans-serif" text-anchor="middle" />
+    <text x="882" y="148" font-size="19" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">BTS driver 1</text>
+    <text x="882" y="180" font-size="15" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">D3 / D5 — right</text>
+    <rect x="800" y="300" width="165" height="100" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" font-family="Arial, sans-serif" text-anchor="middle" />
+    <text x="882" y="338" font-size="19" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">BTS driver 2</text>
+    <text x="882" y="370" font-size="15" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">D6 / D9 — left</text>
+    <rect x="1015" y="110" width="160" height="100" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" font-family="Arial, sans-serif" text-anchor="middle" />
+    <text x="1095" y="147" font-size="18" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">Right motor pair</text>
+    <text x="1095" y="179" font-size="15" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">2 × 300 RPM</text>
+    <rect x="1015" y="300" width="160" height="100" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2" font-family="Arial, sans-serif" text-anchor="middle" />
+    <text x="1095" y="337" font-size="18" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">Left motor pair</text>
+    <text x="1095" y="369" font-size="15" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">2 × 300 RPM</text>
+    <rect x="30" y="435" width="425" height="90" rx="10" fill="#fff7ed" stroke="#d97706" stroke-width="2" font-family="Arial, sans-serif" text-anchor="middle" />
+    <text x="242" y="471" font-size="19" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">12 V LiPo battery — owner-specified</text>
+    <text x="242" y="502" font-size="15" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">Supply / regulation wiring not provided</text>
+    <rect x="500" y="435" width="675" height="90" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2" font-family="Arial, sans-serif" text-anchor="middle" />
+    <text x="837" y="471" font-size="19" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">Wooden lower base · PCB upper deck · U-shaped front horn</text>
+    <text x="837" y="502" font-size="15" font-family="Arial, sans-serif" fill="#1e293b" text-anchor="middle">Custom mechanical platform; horn guides/pushes the ball</text>
+    <text x="600" y="568" font-size="15" fill="#475569" font-family="Arial, sans-serif" text-anchor="middle">Logical diagram only. Motor pairing is inferred from the four-motor/two-driver build; terminal wiring is unverified.</text>
+  </g>
+  <g fill="none" stroke="#52647a" stroke-width="2">
+    <path d="M200 255 H245" fill="none" stroke="#52647a" stroke-width="2" /><path d="M455 255 H500" fill="none" stroke="#52647a" stroke-width="2" />
+    <path d="M740 215 H770 V160 H800" fill="none" stroke="#52647a" stroke-width="2" /><path d="M740 295 H770 V350 H800" fill="none" stroke="#52647a" stroke-width="2" />
+    <path d="M965 160 H1015" fill="none" stroke="#52647a" stroke-width="2" /><path d="M965 350 H1015" fill="none" stroke="#52647a" stroke-width="2" />
+  </g>
+  <g fill="#52647a">
+    <path d="M235 250 L245 255 L235 260 Z" fill="#52647a" /><path d="M490 250 L500 255 L490 260 Z" fill="#52647a" />
+    <path d="M790 155 L800 160 L790 165 Z" fill="#52647a" /><path d="M790 345 L800 350 L790 355 Z" fill="#52647a" />
+    <path d="M1005 155 L1015 160 L1005 165 Z" fill="#52647a" /><path d="M1005 345 L1015 350 L1005 355 Z" fill="#52647a" />
+  </g>
+</svg>

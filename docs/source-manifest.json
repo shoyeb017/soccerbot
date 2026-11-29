@@ -1,0 +1,39 @@
+{
+  "project_name": "Soccerbot",
+  "original_file_count": 3,
+  "image_count": 2,
+  "organized_function_count": 3,
+  "files": [
+    {
+      "original_path": "soccerbot_finally_speed_controll.ino",
+      "file": "firmware/original_soccerbot/original_soccerbot.ino",
+      "bytes": 2761,
+      "sha256": "d98604a07047fa914f8e90c52c15e7a839da050b783d113506764bc150d7ccf1"
+    },
+    {
+      "original_path": "IMG20230314230313.jpg",
+      "file": "assets/images/prototype-front-detail.jpg",
+      "bytes": 3331281,
+      "sha256": "32572ca0c8e3cd1389c6c938b6d7c85c7ed7da116b1dd057e59d137a15fcf2f6",
+      "width": 4000,
+      "height": 3000
+    },
+    {
+      "original_path": "IMG20230314230407.jpg",
+      "file": "assets/images/prototype-overall-view.jpg",
+      "bytes": 5458090,
+      "sha256": "bee79cd2c0e59b0822960beae37a2040cce71e7ed019e29ac027ef5da50951d3",
+      "width": 4000,
+      "height": 3000
+    }
+  ],
+  "user_reported_build": {
+    "motors": "Four 300 RPM motors; rating supplied by user, not measured here.",
+    "drivers": "Two BTS motor-driver modules; exact model unspecified.",
+    "battery": "One 12 V LiPo battery; cell count/capacity unspecified.",
+    "communication": "One Bluetooth module, recalled as HC-06-type; exact identity unconfirmed.",
+    "interface": "Mobile app used to control the robot; app name/source not supplied.",
+    "chassis": "Custom wooden lower base, PCB upper deck, U-shaped front horn."
+  },
+  "notes": "All three original files copied byte-for-byte. Organized firmware preserves the supplied logic, including the uninitialized local speed variable. Report and diagrams reconstructed from code, photos, and user build description."
+}
