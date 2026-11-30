@@ -1,9 +1,6 @@
 # Soccerbot Firmware
 
-| Edition | Source |
-| --- | --- |
-| [Original sketch](original_soccerbot/original_soccerbot.ino) | Byte-identical copy of supplied `soccerbot_finally_speed_controll.ino`, renamed to match its folder |
-| [Organized sketch](soccerbot/soccerbot.ino) | Same globals and three functions, grouped into a header and two Arduino tabs |
+Bluetooth serial control for the robot's left and right motor channels. The main sketch uses a configuration header and a separate command-processing tab.
 
 ## Build
 
@@ -12,25 +9,22 @@ Open `soccerbot/soccerbot.ino` in Arduino IDE, keeping `Control.ino` and `Soccer
 From the Soccerbot project folder:
 
 ```sh
-arduino-cli compile --fqbn arduino:avr:uno --warnings all firmware/original_soccerbot
 arduino-cli compile --fqbn arduino:avr:uno --warnings all firmware/soccerbot
 ```
 
-Both compile successfully and both report the original uninitialized `power` warning. Uno is the validation target; the exact physical board model is not independently established by the supplied files. No upload was performed. See [VALIDATION.md](../docs/VALIDATION.md).
+The sketch compiles for Arduino Uno with an uninitialized `power` warning. The exact installed controller model needs confirmation. See [VALIDATION.md](../docs/VALIDATION.md) for the build results.
 
 ## File layout
 
-- [SoccerbotConfig.h](soccerbot/SoccerbotConfig.h): original pin globals and `bt` state.
-- [soccerbot.ino](soccerbot/soccerbot.ino): original `setup()` and `loop()`.
-- [Control.ino](soccerbot/Control.ino): original `control()` function.
-
-Grouping, indentation and provenance comments are the only intentional changes. The original speed and setup issues are retained; this is a documentation copy, not a corrected release.
+- [SoccerbotConfig.h](soccerbot/SoccerbotConfig.h): pin globals and `bt` state.
+- [soccerbot.ino](soccerbot/soccerbot.ino): `setup()` and `loop()`.
+- [Control.ino](soccerbot/Control.ino): `control()` function.
 
 ## Serial commands
 
 The app sends one character at a time over hardware serial at **9600 baud**. There is no diagnostic/status output from the sketch.
 
-| Byte | Source interpretation |
+| Byte | Behavior |
 | --- | --- |
 | `F` | Forward pattern |
 | `B` | Reverse pattern |
@@ -62,12 +56,12 @@ Both speed variables use `map(power, 0, 10, 0, 255)`. For valid assigned inputs,
 | `9` | 9 | 229 |
 | `q` | 10 | 255 |
 
-This is the mapping's intent, not a table of verified movement outputs. `power` is an uninitialized automatic local variable declared each time `control()` is entered. A speed byte initializes it temporarily, but no movement branch runs for that byte. A subsequent `F/B/L/R/I/G` call never assigns it before mapping. Selecting `5` and then sending `F` therefore does not establish a retained half-speed setting in this source.
+This is the mapping's intent, not a table of verified movement outputs. `power` is an uninitialized automatic local variable declared each time `control()` is entered. A speed byte initializes it temporarily, but no movement branch runs for that byte. A subsequent `F/B/L/R/I/G` call never assigns it before mapping. Selecting `5` and then sending `F` therefore does not establish a retained half-speed setting in this implementation.
 
-The uninitialized calculation is also reached before the `S` and unknown-byte branches. The source expresses a zero-output stop request, but compile success does not make undefined-variable reads valid. A future fix should use initialized persistent speed state and define how speed updates affect an ongoing movement.
+The uninitialized calculation is also reached before the `S` and unknown-byte branches. The stop branch requests zero output, but compile success does not make undefined-variable reads valid. A future fix should use initialized persistent speed state and define how speed updates affect an ongoing movement.
 
 ## Hardware interpretation
 
-D3/D5 are named right A/B; D6/D9 are named left A/B. The owner specifies two BTS driver modules, but the code does not identify terminal names, enables or current-sense wiring. `I/G` use opposing side-direction inputs and should not be documented as proven diagonal motion. Review the [hardware table](../docs/HARDWARE.md#output-patterns) before mapping these patterns to real wheels.
+D3/D5 are named right A/B; D6/D9 are named left A/B. The robot uses two BTS driver modules; terminal names, enables, and current-sense wiring still need confirmation. `I/G` use opposing side-direction inputs and should not be documented as proven diagonal motion. Review the [hardware table](../docs/HARDWARE.md#output-patterns) before mapping these patterns to real wheels.
 
-The app's identity and files were not supplied. The command table comes from the sketch and does not establish which app version generated them.
+Configure the Bluetooth app to send the command bytes listed above. The specific app and pairing settings still need documentation.
